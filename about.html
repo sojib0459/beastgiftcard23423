@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BeastGiftCard</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+       <link rel="icon" href="./logo.png">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("./background.png") center center/cover;
+            animation: bgscroll 20s linear infinite;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        @keyframes bgscroll {
+            from { background-position: 0% 0; }  
+            to { background-position: 100% 0; }
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #007bff !important;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #007bff !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,123,255,0.8));
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff08" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #007bff, #28a745);
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,123,255,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #007bff, #28a745);
+        }
+
+        .feature-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .feature-text {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0,123,255,0.9), rgba(40,167,69,0.9));
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="200" r="3" fill="%23ffffff10"/><circle cx="800" cy="400" r="4" fill="%23ffffff08"/><circle cx="400" cy="800" r="2" fill="%23ffffff12"/></svg>');
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .cta-section .section-title {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section .section-title::after {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-section .lead {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #007bff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255,255,255,0.3);
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer Styles */
+         .footer{
+            width: 100%;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <!-- <a class="navbar-brand" href="index.html">
+                 <img src="./logo.png" width="100px" alt="">
+            </a> -->
+             <a class="navbar-brand" href="index.html">
+                <img src="./logo.png" width="100px" alt="BeastGiftCard Logo">
+                <!--<p style="text-align: center; font-size: 15px; font-family: cursive; color: #333;">GIVEAWAY </p>-->
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html" style="color: #333;">
+                      <i class="fas fa-shopping-cart mr-1"></i>Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-primary" href="#" style="color: #0b48f0;">
+                            <i class="fas fa-info-circle mr-1"></i>About
+                        </a>
+                    </li> 
+                  
+                        <li class="nav-item ">
+                        <a class="nav-link" href="terms_and_conditions.html" style="color: #333;">
+                            <i class="fas fa-file-contract mr-1"></i>Terms and Conditions
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <img src="logo.png" alt="BeastGiftCard Logo" class="brand-logo">
+            <h1 class="hero-title">About BeastGiftCard</h1>
+            <p class="hero-subtitle">Your Ultimate Destination for Premium Gift Card Giveaways</p>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Who We Are</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="text-center">
+                            <i class="fas fa-gift feature-icon"></i>
+                        </div>
+                        <h3 class="feature-title">Premium Giveaways</h3>
+                        <p class="feature-text">Welcome to BeastGiftCard – your go-to destination for exclusive and exciting gift card giveaways! Based in the USA, we specialize in offering a wide variety of high-demand gift cards for gamers, music lovers, and online shoppers alike.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="text-center">
+                            <i class="fas fa-bullseye feature-icon"></i>
+                        </div>
+                        <h3 class="feature-title">Our Mission</h3>
+                        <p class="feature-text">Our mission is simple: to bring joy and excitement to our community by providing access to popular gift cards from top brands like Amazon, Google Play, iTunes, PlayStation, Fortnite, Roblox, and many more.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="text-center">
+                            <i class="fas fa-heart feature-icon"></i>
+                        </div>
+                        <h3 class="feature-title">Our Belief</h3>
+                        <p class="feature-text">At BeastGiftCard, we believe that everyone deserves a chance to enjoy their favorite online services, games, and entertainment. That's why we regularly run giveaways and offer special promotions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="section-title">Ready to Get Started?</h2>
+            <p class="lead">Thank you for visiting BeastGiftCard. Join us in the fun and grab your chance to win exciting gift cards today!</p>
+            <a href="index.html" class="cta-button">
+                <i class="fas fa-play mr-2"></i>Start Your Journey
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+ <footer class="bg-light text-dark py-4 footer">
+    <div class="text-center">
+       
+      <div class="row">
+        <div class="col-2"></div>
+        <div class="col-8">
+<ul class="list-inline mb-0"></ul>
+    <li class="list-inline-item  mx-3"><a href="#"><i class="fas fa-info-circle mr-1"></i>About Us</a></li>
+    <li class="list-inline-item  mx-3"><a href="./terms_and_conditions.html"><i class="fas fa-file-contract mr-1"></i>Terms and Conditions</a></li>
+    <li class="list-inline-item  mx-3"><a href="./index.html"><i class="fas fa-shopping-cart mr-1"></i>Products</a></li>
+</ul>
+
+        </div>
+        <div class="col-2"></div>
+
+      </div>
+       
+    </div>
+</footer>
+    <!-- Bootstrap JS and Custom Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Animate feature cards on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    card.classList.add('animate');
+                }
+            });
+        }
+
+        // Initialize animations on page load
+        window.addEventListener('load', function() {
+            animateOnScroll();
+        });
+
+        // Animate on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-section');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
